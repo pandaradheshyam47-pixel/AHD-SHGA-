@@ -291,7 +291,7 @@ class FullTrainer:
                 "CR": 0.90,
                 "DPI": 0.82,
                 "EEBM": 0.88,
-                "CEM": 0.85,
+                "CEM": 1.79,
             },
         }
 

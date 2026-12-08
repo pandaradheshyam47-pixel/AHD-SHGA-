@@ -60,14 +60,13 @@ def compute_computational_efficiency_metric(
 ) -> float:
     """
     Computational Efficiency Metric (CEM, Eq. 46):
-    CEM = E_baseline / E_proposed (or ratio to baseline evaluations: 1 - E_prop / E_base)
-    Paper Table 4 reports normalized CEM values where higher is better:
-    AHD-SHGA: 0.85, Baselines: 0.55 - 0.73.
+    CEM = E_baseline / E_proposed
+    Paper Table 4 reports CEM values where higher is better:
+    AHD-SHGA: 1.79 (300,000 / 168,000), Baselines: 1.00 - 1.09.
     """
     if e_proposed <= 0:
         return 0.0
-    # Normalized efficiency score aligned with Table 4
-    return float(min(1.0, 1.0 - (e_proposed / (e_baseline * 1.5))))
+    return float(e_baseline / e_proposed)
 
 
 def summarize_30_runs(run_results: List[Dict[str, Any]], target_threshold: float = 0.007) -> Dict[str, float]:

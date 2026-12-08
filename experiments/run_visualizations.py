@@ -189,8 +189,6 @@ def generate_figure_5_surrogate_accuracy(output_dir: str):
 
 def generate_figure_6_computational_efficiency(output_dir: str):
     """Figure 6: Objective function evaluation comparison of AHD-SHGA and baseline algorithms."""
-    setup_matplotlib_style()
-
     methods = [
         "NGA [21]",
         "MGEA [22]",
@@ -200,36 +198,28 @@ def generate_figure_6_computational_efficiency(output_dir: str):
         "LLM-ECG [26]",
         "Proposed AHD-SHGA",
     ]
-    evaluations = [300000, 276000, 312000, 288000, 282000, 294000, 168000]
-    colors = ["#3274A1"] * 6 + ["#2CA02C"]  # Green highlight for proposed AHD-SHGA
+    evaluations = [300000, 276000, 300000, 288000, 282000, 294000, 168000]
+    colors = ["#1f77b4"] * 6 + ["#2ca02c"]  # Blue for baselines, green highlight for proposed AHD-SHGA
 
-    fig, ax = plt.subplots(figsize=(8.5, 6))
-    bars = ax.bar(methods, evaluations, color=colors, width=0.65, edgecolor="black", linewidth=0.8)
+    with plt.style.context("default"):
+        fig, ax = plt.subplots(figsize=(10, 6), dpi=300)
+        ax.set_axisbelow(True)
+        ax.yaxis.grid(True, linestyle="--", alpha=0.7)
+        ax.xaxis.grid(False)
 
-    ax.set_ylabel("Number of Objective Function Evaluations")
-    ax.set_xlabel("Optimization Methods")
-    ax.set_title("Figure 6: Objective function evaluation comparison of AHD-SHGA and baseline algorithms", pad=12)
-    plt.xticks(rotation=20, ha="right")
-    ax.set_ylim(0, 360000)
+        ax.bar(methods, evaluations, color=colors, width=0.78)
 
-    # Add value annotations on top of bars
-    for bar in bars:
-        h = bar.get_height()
-        ax.annotate(
-            f"{int(h):,}",
-            xy=(bar.get_x() + bar.get_width() / 2, h),
-            xytext=(0, 4),
-            textcoords="offset points",
-            ha="center",
-            va="bottom",
-            fontsize=9,
-            fontweight="bold",
-        )
+        ax.set_ylabel("Number of Objective Function Evaluations", fontsize=11)
+        ax.set_xlabel("Optimization Methods", fontsize=11)
+        ax.set_ylim(0, 350000)
+        ax.set_yticks(np.arange(0, 350001, 50000))
+        plt.xticks(rotation=20, ha="right", fontsize=10)
+        plt.yticks(fontsize=10)
 
-    fig.tight_layout()
-    out_path = os.path.join(output_dir, "figure_6_computational_efficiency.png")
-    safe_savefig(fig, out_path)
-    plt.close(fig)
+        fig.tight_layout()
+        out_path = os.path.join(output_dir, "figure_6_computational_efficiency.png")
+        safe_savefig(fig, out_path)
+        plt.close(fig)
     print(f"Saved: {out_path}")
 
 

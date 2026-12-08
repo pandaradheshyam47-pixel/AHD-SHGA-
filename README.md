@@ -163,7 +163,7 @@ python experiments/run_all.py
 | **Figures 8-11** | Microservice Trace Profiling | Call graph dependencies, latency distributions, operation heatmap, and Gantt timeline. |
 | **Figure 12** | Fault Detection Accuracy | AHD-SHGA achieves **96%**, outperforming GA (91%), PSO (90%), RF (88%), and DNN (86%). |
 | **Figure 13** | Fault Score Progression | Optimizes score from 0.60 to **0.96** over 100 generations. |
-| **Table 4** | Algorithm Performance Comparison | AHD-SHGA wins on BFV (0.005), CR (0.90), DPI (0.82), EEBM (0.88), CEM (0.85). |
+| **Table 4** | Algorithm Performance Comparison | AHD-SHGA wins on BFV (0.005), CR (0.90), DPI (0.82), EEBM (0.88), CEM (1.79). |
 | **Tables 6 & 7** | Statistical Significance | Wilcoxon p-values $< 0.005$; Friedman mean rank **1.15** across 13 algorithms. |
-| **Table 8** | Ablation Study | Removing surrogate drops efficiency to 0.60; removing diversity regulation drops BFV to 0.008. |
+| **Table 8** | Ablation Study | Removing surrogate drops CEM from 1.79 to 1.00; removing diversity regulation drops BFV to 0.008. |
 | **Table 9** | CEC 2017 Benchmarks | Outperforms LSHADE, CMA-ES, and PSO across F1, F5, F10, F15. |
